@@ -1,0 +1,43 @@
+{
+  "tool": "pft-task-audit",
+  "tool_version": "1.0",
+  "task_id": "task_95a6572625aeecc6d90a43e01cb44eb1",
+  "displayed_status": "refused",
+  "generated_utc": "2026-07-05T07:39:56Z",
+  "events_sha256": "cd1c6c55a4e340dd3d61c59e9dcdc1850609dedcc0abb4bb9263938d6c59c149",
+  "event_count": 1,
+  "verdict": "INCONSISTENT",
+  "checks": [
+    {
+      "id": "C1_events_present",
+      "status": "PASS",
+      "detail": "1 event(s) loaded; schemas: pf.task.offer.v1"
+    },
+    {
+      "id": "C2_single_task",
+      "status": "PASS",
+      "detail": "all events share task_id task_95a6572625aeecc6d90a43e01cb44eb1"
+    },
+    {
+      "id": "C3_transition_chain",
+      "status": "PASS",
+      "detail": "event chain is contiguous and all transitions are legal"
+    },
+    {
+      "id": "C4_status_backed",
+      "status": "FAIL",
+      "detail": "PHANTOM STATUS: displayed status 'refused' has no backing event (final event status_after is 'proposed')"
+    },
+    {
+      "id": "C5_terminal_origin",
+      "status": "FAIL",
+      "detail": "terminal status 'refused' but no event records that transition"
+    },
+    {
+      "id": "C6_reward_linkage",
+      "status": "SKIP",
+      "detail": "task is not rewarded"
+    }
+  ],
+  "note": "Independent lifecycle-consistency audit from public forensic events only. Proves the task's event chain is coherent and its status is event-backed; does not assert fraud, missing funds, or backend causes."
+}

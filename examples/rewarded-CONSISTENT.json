@@ -1,0 +1,43 @@
+{
+  "tool": "pft-task-audit",
+  "tool_version": "1.0",
+  "task_id": "task_c66958996a31a84e8b94d2d03b9fc8a9",
+  "displayed_status": "rewarded",
+  "generated_utc": "2026-07-05T07:39:56Z",
+  "events_sha256": "b1a1ef19426aad65d87eb0c8bf36702c4ea3e8dee25f4b8b109f1b35b15e4c00",
+  "event_count": 6,
+  "verdict": "CONSISTENT",
+  "checks": [
+    {
+      "id": "C1_events_present",
+      "status": "PASS",
+      "detail": "6 event(s) loaded; schemas: pf.task.offer.v1, pf.task.submission.v1, pf.task.update.v1"
+    },
+    {
+      "id": "C2_single_task",
+      "status": "PASS",
+      "detail": "all events share task_id task_c66958996a31a84e8b94d2d03b9fc8a9"
+    },
+    {
+      "id": "C3_transition_chain",
+      "status": "PASS",
+      "detail": "event chain is contiguous and all transitions are legal"
+    },
+    {
+      "id": "C4_status_backed",
+      "status": "PASS",
+      "detail": "displayed status 'rewarded' matches the final event's status_after"
+    },
+    {
+      "id": "C5_terminal_origin",
+      "status": "PASS",
+      "detail": "terminal status 'rewarded' recorded by a system-initiated event (reason: Task verified and rewarded.)"
+    },
+    {
+      "id": "C6_reward_linkage",
+      "status": "PASS",
+      "detail": "reward event present; supplied tx/amount recorded for cross-check (tx=n/a, amount=3500)"
+    }
+  ],
+  "note": "Independent lifecycle-consistency audit from public forensic events only. Proves the task's event chain is coherent and its status is event-backed; does not assert fraud, missing funds, or backend causes."
+}

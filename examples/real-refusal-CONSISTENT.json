@@ -1,0 +1,43 @@
+{
+  "tool": "pft-task-audit",
+  "tool_version": "1.0",
+  "task_id": "task_d932d4aba54952da2feda7798f0f22a3",
+  "displayed_status": "refused",
+  "generated_utc": "2026-07-05T07:39:56Z",
+  "events_sha256": "6b6502aeb45358a3b8de11f5244cc680810222a3f6c1b93fac79d02816c7e5bb",
+  "event_count": 2,
+  "verdict": "CONSISTENT",
+  "checks": [
+    {
+      "id": "C1_events_present",
+      "status": "PASS",
+      "detail": "2 event(s) loaded; schemas: pf.task.offer.v1, pf.task.update.v1"
+    },
+    {
+      "id": "C2_single_task",
+      "status": "PASS",
+      "detail": "all events share task_id task_d932d4aba54952da2feda7798f0f22a3"
+    },
+    {
+      "id": "C3_transition_chain",
+      "status": "PASS",
+      "detail": "event chain is contiguous and all transitions are legal"
+    },
+    {
+      "id": "C4_status_backed",
+      "status": "PASS",
+      "detail": "displayed status 'refused' matches the final event's status_after"
+    },
+    {
+      "id": "C5_terminal_origin",
+      "status": "PASS",
+      "detail": "terminal status 'refused' recorded by a user-initiated event (reason: No access to the reward-pipeline backend or a test environment to reproduce payout behavior; can offer incident-pattern analysis but not reproduced diagnostic evidence.)"
+    },
+    {
+      "id": "C6_reward_linkage",
+      "status": "SKIP",
+      "detail": "task is not rewarded"
+    }
+  ],
+  "note": "Independent lifecycle-consistency audit from public forensic events only. Proves the task's event chain is coherent and its status is event-backed; does not assert fraud, missing funds, or backend causes."
+}

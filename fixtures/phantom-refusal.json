@@ -1,0 +1,23 @@
+[
+ {
+  "cid": "",
+  "chain": "pftl-testnet",
+  "reason": "Task offered to contributor.",
+  "schema": "pf.task.offer.v1",
+  "task_id": "task_95a6572625aeecc6d90a43e01cb44eb1",
+  "event_id": "",
+  "metadata": {
+   "kind": "network",
+   "reward_offer": 35000.0
+  },
+  "protocol": "tasknode.pftl",
+  "account_id": "",
+  "created_at": "2026-07-04T22:31:00.000Z",
+  "request_id": "",
+  "transition": "proposed",
+  "recorded_at": "2026-07-04T22:31:00.100Z",
+  "status_after": "proposed",
+  "previous_status": null,
+  "authority_wallet": "rAUTHORITY000000000000000000000000"
+ }
+]
