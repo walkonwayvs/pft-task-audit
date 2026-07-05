@@ -41,6 +41,15 @@ TERMINAL = {"rewarded", "refused", "rejected", "cancelled", "expired"}
 
 # Which transitions are user-initiated vs system-initiated (from the event's
 # action/reason). Used to distinguish a real refusal from a phantom one.
+def event_state(e):
+    """The state an event lands in. Offer events don't always carry status_after;
+    they represent the 'proposed' state."""
+    after = e.get("status_after") or e.get("transition")
+    if not after and e.get("schema") == "pf.task.offer.v1":
+        return "proposed"
+    return after
+
+
 def actor_kind(ev):
     reason = (ev.get("reason") or "").lower()
     md = ev.get("metadata") or {}
@@ -108,7 +117,7 @@ def run_checks(events, displayed_status, reward_tx, reward_amount):
     prev_after = None
     for i, e in enumerate(events):
         before = e.get("previous_status")
-        after = e.get("status_after") or e.get("transition")
+        after = event_state(e)
         if i == 0:
             # first event should start from proposed (offer) or have no prior
             if before not in (None, "", "proposed") and prev_after is None:
@@ -130,7 +139,7 @@ def run_checks(events, displayed_status, reward_tx, reward_amount):
     # C4 — CORE CHECK: displayed status is backed by a terminal event.
     # This is the phantom-status check: e.g. Overview says "refused" but no
     # event has status_after == refused.
-    final_after = events[-1].get("status_after") or events[-1].get("transition")
+    final_after = event_state(events[-1])
     ds = (displayed_status or "").lower()
     if not ds:
         r.add("C4_status_backed", "SKIP", "no --status supplied; cannot check status backing")
@@ -138,7 +147,7 @@ def run_checks(events, displayed_status, reward_tx, reward_amount):
         r.add("C4_status_backed", "PASS",
               f"displayed status '{ds}' matches the final event's status_after")
     else:
-        has_event = any((e.get("status_after") or e.get("transition")) == ds for e in events)
+        has_event = any(event_state(e) == ds for e in events)
         if has_event:
             r.add("C4_status_backed", "WARN",
                   f"displayed status '{ds}' is not the final event, but an event with that status exists")
@@ -149,7 +158,7 @@ def run_checks(events, displayed_status, reward_tx, reward_amount):
 
     # C5 — if the task shows a terminal status, classify user vs system origin.
     if ds in TERMINAL:
-        term_ev = next((e for e in events if (e.get("status_after") or e.get("transition")) == ds), None)
+        term_ev = next((e for e in events if event_state(e) == ds), None)
         if term_ev is None:
             r.add("C5_terminal_origin", "FAIL",
                   f"terminal status '{ds}' but no event records that transition")
@@ -163,7 +172,7 @@ def run_checks(events, displayed_status, reward_tx, reward_amount):
 
     # C6 — reward linkage (only if the task is rewarded and evidence supplied)
     if final_after == "rewarded" or ds == "rewarded":
-        rew_ev = next((e for e in events if (e.get("status_after") or e.get("transition")) == "rewarded"), None)
+        rew_ev = next((e for e in events if event_state(e) == "rewarded"), None)
         if reward_tx or reward_amount:
             ev_amt = None
             if rew_ev:
